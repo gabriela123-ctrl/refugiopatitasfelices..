@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refugio Patitas Felices</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">
+        <h1>REFUGIO PATITAS FELICES</h1>
+        <p>Rescatamos, cuidamos y adoptamos con amor.</p>
+    </div>
+
+    <div class="nav">
+        <a href="#inicio">INICIO</a>
+        <a href="#adoptar">ADOPTAR</a>
+        <a href="#contacto">CONTACTO</a>
+    </div>
+
+    <div class="hero">
+        <h2 id="inicio">Un hogar espera por ti</h2>
+        <p>Ayudamos a perros y gatos a encontrar familias responsables y felices.</p>
+        <button class="btn-adopt" onclick="scrollTo('#adoptar')">ADOPTA HOY</button>
+        <button class="btn-donate" onclick="scrollTo('#contacto')">DONAR</button>
+        <button class="btn-contact" onclick="scrollTo('#contacto')">CONTÁCTANOS</button>
+    </div>
+
+    <div class="main-grid">
+        <div class="card green">
+            <h3 id="adoptar">Adopta a un amigo</h3>
+            <p>Perros y gatos esperan en nuestro refugio. Cada adopción es una nueva oportunidad de amor y cuidado.</p>
+            <p>Apoyamos la rehabilitación, la vacunación y el seguimiento post-adopción para que tu nuevo amigo tenga una vida feliz.</p>
+        </div>
+
+        <div class="card orange">
+            <h3>¿Cómo ayudar?</h3>
+            <ul class="list-simple">
+                <li>Adopta con responsabilidad</li>
+                <li>Realiza donaciones de alimento y medicinas</li>
+                <li>Participa como voluntario</li>
+            </ul>
+            <button class="btn-donate" onclick="scrollTo('#contacto')">Quiero ayudar</button>
+        </div>
+    </div>
+
+    <div id="contacto" class="main-grid">
+        <div class="contact-box">
+            <h2>Contacto</h2>
+            <div class="contact-details">
+                <p><strong>Mi contacto:</strong></p>
+                <p>Tel: +34 600 123 456</p>
+                <p>Email: contacto@patitasfelices.org</p>
+                <p>Dirección: Calle Amor Animal 27, Ciudad</p>
+            </div>
+            <div class="social-list">
+                <div class="social-item"><span>Instagram:</span> @patitasfelices</div>
+                <div class="social-item"><span>Facebook:</span> @RefugioPatitasFelices</div>
+                <div class="social-item"><span>X:</span> @PatitasFelices</div>
+            </div>
+
+            <div class="pet-template">
+                <div class="pet-image">
+                    <img src="perrito.jpg" alt="Perrito pequeño" />
+                </div>
+                <div class="pet-info">
+                    <h3>Perrito disponible</h3>
+                    <p><strong>Nombre:</strong> Coco</p>
+                    <p><strong>Edad:</strong> 4 meses</p>
+                    <p><strong>Color:</strong> Marrón claro</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

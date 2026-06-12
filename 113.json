@@ -1,0 +1,32 @@
+[
+  {
+    "id_paciente": "A001",
+    "nombre": "Paciente A",
+    "motivo_ingreso": "Sospecha de Dengue",
+    "fecha_hora": "2026-04-03T08:15:00",
+    "datos_clinicos": {
+      "conteo_plaquetas": 95000,
+      "temperatura_c": 39.2
+    }
+  },
+  {
+    "id_paciente": "B002", 
+    "nombre": "Paciente B",
+    "motivo_ingreso": "Trauma en motocicleta",
+    "fecha_hora": "2026-04-03T08:32:00",
+    "datos_clinicos": {
+      "zona_fractura": "Tibia izquierda",
+      "estado_radiografia": "Fractura expuesta grado 2"
+    }
+  },
+  {
+    "id_paciente": "C003",
+    "nombre": "Paciente C", 
+    "motivo_ingreso": "Crisis hipertensiva",
+    "fecha_hora": "2026-04-03T08:45:00",
+    "datos_clinicos": {
+      "presion_sistolica": 190,
+      "presion_diastolica": 115
+    }
+  }
+]

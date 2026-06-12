@@ -1,0 +1,196 @@
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refugio Patitas Felices</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Inter, system-ui, Arial; background: #f5f5f5; }
+
+        #login-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; z-index: 9999; }
+        #login-screen.hidden { display: none; }
+        .login-container { background: white; border-radius: 12px; padding: 40px; max-width: 420px; width: 90%; }
+        .login-container button { width: 100%; padding: 12px; border-radius: 8px; border: none; background: #667eea; color: white; font-weight: 600; cursor: pointer; margin-top: 10px; }
+        .login-container input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cfe3f2; margin: 6px 0 15px 0; }
+
+        #main-content { display: none; }
+        #main-content.visible { display: block; }
+        .logout-btn { position: fixed; top: 12px; right: 12px; padding: 8px 16px; background: #f44336; color: white; border: none; border-radius: 6px; cursor: pointer; z-index: 10001; display: none; }
+
+        .hero-banner{ position:relative; height:420px; border-bottom-left-radius:60px; overflow:hidden; }
+        .hero-banner img{ width:100%; height:100%; object-fit:cover; filter:brightness(0.75); }
+        .hero-content{ position:absolute; top:120px; left:70px; max-width:450px; color:white; }
+        .hero-content h1{ font-size:42px; margin-bottom:18px; }
+
+        .pets-section{ padding:60px 30px; text-align:center; }
+        .pets-section h2{ color:#8d6843; font-size:34px; margin-bottom:20px; }
+        .pets-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:22px; max-width:1200px; margin:0 auto; }
+        .pet-card{ background:white; border-radius:18px; overflow:hidden; box-shadow:0 5px 15px rgba(0,0,0,0.08); cursor:pointer; transition:0.3s; }
+        .pet-card:hover{ transform:translateY(-5px); }
+        .pet-card img{ width:100%; height:180px; object-fit:cover; }
+        .pet-card h4{ padding:15px; color:#8d6843; font-size:18px; text-transform:capitalize; }
+
+        /* CARRUSEL */
+        .carousel-overlay{ position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.9); z-index:12000; }
+        .carousel-overlay.visible{ display:flex; }
+        .carousel-stage{ position:relative; max-width:900px; width:90%; }
+        .carousel-slide{ display:none; text-align:center; }
+        .carousel-slide.active{ display:block; }
+        .carousel-slide img{ max-width:100%; max-height:80vh; border-radius:12px; }
+        .carousel-name{ color:white; font-size:24px; margin-top:15px; text-transform:capitalize; }
+        .carousel-close{ position:absolute; top:-50px; right:0; background:white; border:none; padding:10px 15px; border-radius:8px; cursor:pointer; font-size:20px; font-weight:bold; }
+        .carousel-prev,.carousel-next{ position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,0.95); border:none; padding:15px 20px; border-radius:50%; cursor:pointer; font-size:24px; font-weight:bold; }
+        .carousel-prev{ left:-70px; }
+        .carousel-next{ right:-70px; }
+        .carousel-dots{ position:absolute; bottom:-50px; left:50%; transform:translateX(-50%); display:flex; gap:10px; }
+        .carousel-dot{ width:12px; height:12px; border-radius:50%; background:rgba(255,255,255,0.5); cursor:pointer; }
+        .carousel-dot.active{ background:#ffd166; }
+        @media(max-width:700px){ .carousel-prev{ left:10px; } .carousel-next{ right:10px; } }
+    </style>
+</head>
+<body>
+    <button id="logout-btn" class="logout-btn" onclick="logout()">Cerrar sesión</button>
+
+    <div id="login-screen">
+        <div class="login-container">
+            <h2>Bienvenido</h2>
+            <input id="login-name" type="text" placeholder="Tu nombre" />
+            <input id="login-email" type="email" placeholder="correo@ejemplo.com" />
+            <input id="login-phone" type="tel" placeholder="Teléfono" />
+            <button id="login-btn">Iniciar Sesión</button>
+            <div id="login-msg" style="margin-top:10px; color:#f44336; display:none;"></div>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="hero-banner">
+            <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=1200">
+            <div class="hero-content">
+                <h1>Dale Amor a Una Nueva Mascota</h1>
+            </div>
+        </div>
+
+        <div class="pets-section" id="buscar">
+            <h2>Estas Mascotas Esperan por Ti</h2>
+            <div class="pets-grid" id="animals-container"></div>
+        </div>
+    </div>
+
+    <!-- CARRUSEL -->
+    <div id="carousel-overlay" class="carousel-overlay">
+        <div class="carousel-stage">
+            <button class="carousel-close" onclick="closeCarousel()">✕</button>
+            <button class="carousel-prev" onclick="prevSlide()">◀</button>
+            <div class="carousel-slides"></div>
+            <button class="carousel-next" onclick="nextSlide()">▶</button>
+            <div class="carousel-dots"></div>
+        </div>
+    </div>
+
+    <script>
+        const animals = [
+            { name: 'andy', img: 'https://images.unsplash.com/photo-1552053831-71594a27632d?w=900&h=700&fit=crop' },
+            { name: 'marco antonio', img: 'https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=900&h=700&fit=crop' },
+            { name: 'pedrita', img: 'https://images.unsplash.com/photo-1452570053594-1b985d6ea890?w=900&h=700&fit=crop' },
+            { name: 'bartolo', img: 'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=900&h=700&fit=crop' },
+            { name: 'lulu', img: 'https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=900&h=700&fit=crop' }
+        ];
+
+        let currentSlide = 0;
+
+        // Renderizar mascotas
+        function renderAnimals(){
+            const container = document.getElementById('animals-container');
+            container.innerHTML = '';
+            animals.forEach((animal, i) => {
+                container.innerHTML += `
+                    <div class="pet-card" onclick="openCarouselAt(${i})">
+                        <img src="${animal.img}" alt="${animal.name}">
+                        <h4>${animal.name}</h4>
+                    </div>
+                `;
+            });
+        }
+
+        // Login
+        document.getElementById('login-btn').addEventListener('click', function(){
+            const name = document.getElementById('login-name').value.trim();
+            const email = document.getElementById('login-email').value.trim();
+            const phone = document.getElementById('login-phone').value.trim();
+            const msg = document.getElementById('login-msg');
+
+            if (!name || !email || !phone) {
+                msg.textContent = 'Por favor completa todos los campos.';
+                msg.style.display = 'block';
+                return;
+            }
+
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('main-content').classList.add('visible');
+            document.getElementById('logout-btn').style.display = 'block';
+            msg.style.display = 'none';
+        });
+
+        function logout() {
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('main-content').classList.remove('visible');
+            document.getElementById('logout-btn').style.display = 'none';
+            document.getElementById('login-msg').style.display = 'none';
+        }
+
+        function openCarouselAt(index) {
+            currentSlide = index;
+            renderCarousel();
+            document.getElementById('carousel-overlay').classList.add('visible');
+        }
+
+        function closeCarousel() {
+            document.getElementById('carousel-overlay').classList.remove('visible');
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + animals.length) % animals.length;
+            renderCarousel();
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % animals.length;
+            renderCarousel();
+        }
+
+        function renderCarousel() {
+            const slides = document.querySelector('.carousel-slides');
+            const dots = document.querySelector('.carousel-dots');
+            slides.innerHTML = '';
+            dots.innerHTML = '';
+
+            animals.forEach((animal, idx) => {
+                slides.innerHTML += `
+                    <div class="carousel-slide${idx === currentSlide ? ' active' : ''}">
+                        <img src="${animal.img}" alt="${animal.name}">
+                        <div class="carousel-name">${animal.name}</div>
+                    </div>
+                `;
+
+                dots.innerHTML += `<div class="carousel-dot${idx === currentSlide ? ' active' : ''}" onclick="openCarouselAt(${idx})"></div>`;
+            });
+        }
+
+        function renderAnimals() {
+            const container = document.getElementById('animals-container');
+            container.innerHTML = '';
+            animals.forEach((animal, i) => {
+                container.innerHTML += `
+                    <div class="pet-card" onclick="openCarouselAt(${i})">
+                        <img src="${animal.img}" alt="${animal.name}">
+                        <h4>${animal.name}</h4>
+                    </div>
+                `;
+            });
+        }
+
+        renderAnimals();
+    </script>
+</body>
+</html>
